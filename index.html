@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja" data-web="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>かぜの日の棚</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#fdeadd">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="かぜの日の棚"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
 #in{position:fixed;inset:0;z-index:50;background:var(--wall);overflow:hidden;cursor:pointer}
@@ -245,6 +245,22 @@ main{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 .shi{display:inline-block;width:30px;height:30px;margin:-4px 1px;padding:3px;vertical-align:-6px;border-radius:9px;background:var(--paper);box-shadow:0 0 0 1.5px var(--edge);fill:none;stroke:var(--mark);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #warn .t{color:var(--paper);min-height:40px;text-decoration-color:var(--accent)}
 #dln[data-lock] .hd::before{display:none}
+/* 今ほしい、お知らせ */
+#call{display:grid;gap:10px;justify-items:center;max-width:430px;margin:8px auto 0;position:relative}#wishb{padding-inline:20px 24px}
+.wl{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;text-align:left}.wl p{flex:1;min-width:0;line-height:1.45}.wl b{display:block;font-weight:900}.wl small{display:block;font-size:.875rem;color:var(--sub)}.wl .b{flex:none;position:relative;z-index:1}
+.sws{padding:6px 20px}.sw{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;font-weight:700;line-height:1.45}.sw+.sw{border-top:1.5px dashed var(--line)}.sw span{flex:1;min-width:0}.sw small{display:block;font-size:.875rem;font-weight:500;color:var(--sub)}
+.sw i{flex:none;position:relative;width:58px;height:34px;border-radius:17px;border:2px solid var(--mark);background:#fff;transition:background-color .2s ease-out}.sw i::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--mark);transition:transform .2s ease-out}.sw[aria-checked=true] i{background:var(--accent)}.sw[aria-checked=true] i::after{transform:translateX(24px)}
+.mts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.mts label{font-weight:700;min-width:0}.mts input{margin-top:4px;padding:8px 6px;text-align:center;-webkit-appearance:none;appearance:none;min-width:0}.mts input::-webkit-date-and-time-value{text-align:center}
+.wp .st{width:58px}
+.sw{padding:9px 0}.sws{padding-block:9px}#ibody .steps{margin-block:12px}
+/* 2人分の画面 */
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:430px;margin:12px auto 4px;position:relative;z-index:3}.who[hidden]{display:none}.who .b{gap:9px;min-height:56px;padding:5px 8px;border-radius:22px;line-height:1.4}.who .b>span{min-width:0;text-align:left}.who small{display:block}.who .pm{width:32px;height:32px;font-size:1rem;line-height:29px}.who .b::after{border-radius:16px}.who b{font-weight:900;font-size:1.0625rem;overflow-wrap:anywhere}.who small{font-size:.8125rem;font-weight:500}#who2{margin:14px auto 16px}
+.nms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nms .fl{margin-top:0}.ew{text-align:center;font-size:.875rem;font-weight:700;color:var(--sub);margin-bottom:7px}
+/* 色としるし：1人目は水色、2人目は黄色 */
+:root{--pa:#bfe0ea;--pb:#ffdc8f}.pm{flex:none;display:inline-block;width:24px;height:24px;border-radius:50%;border:1.5px dashed #fff;box-shadow:0 0 0 2px #fff,0 1px 3px 1px #a5533f33;color:var(--ink);font-size:.8125rem;font-weight:900;line-height:21px;text-align:center;font-style:normal}.pm.ma{background:var(--pa)}.pm.mb{background:var(--pb)}
+.who [data-pw=a][aria-pressed=true],.who [data-me=a][aria-pressed=true]{background:var(--pa)}.who [data-pw=b][aria-pressed=true],.who [data-me=b][aria-pressed=true]{background:var(--pb)}
+[data-w=a]{--pw:var(--pa)}[data-w=b]{--pw:var(--pb)}[data-w] .patch{background:repeating-linear-gradient(-52deg,#fff5 0 1px,transparent 1px 3px),var(--pw)}[data-w] #pill::before{background:var(--pw)}
+.it .pm{position:absolute;z-index:2;left:max(1px,calc(50% - 42px));top:54px}.seg .pm{margin-right:6px}.rail .pm{margin:0 7px 0 -5px}#buy small .pm{width:20px;height:20px;line-height:17px;font-size:.6875rem;margin:0 6px 0 2px}.ew{display:flex;align-items:center;justify-content:center;gap:8px}.ew[hidden]{display:none}.wl .pm{width:32px;height:32px;font-size:1rem;line-height:29px;position:relative;z-index:1}
 </style></head>
 <body>
 <div id="in"><div class="cam" aria-hidden="true"><div class="fr"><div class="body"></div>
@@ -259,10 +275,12 @@ main{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 <div class="pane" id="p-home">
 <header><h1 class="patch">かぜの日の棚</h1>
 <div class="w">
+<div class="who" id="who" role="group" aria-label="だれの画面か" hidden></div>
 <div id="sky" aria-hidden="true"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i><div id="fly"></div><div id="pot"><svg viewBox="0 0 60 36" fill="none" stroke="#dea792" stroke-width="5" stroke-linecap="round"><path d="M10 32c-7-8 7-12 0-22"/><path d="M30 26c-7-8 7-12 0-22"/><path d="M50 32c-7-8 7-12 0-22"/></svg></div></div>
 <p id="say" aria-live="polite"></p><p id="sub"></p>
 <div id="sym" role="group" aria-label="いまの体調（いくつでも選べます）"></div>
 <button id="avb" data-open="av"></button>
+<div id="call" hidden></div>
 </div></header>
 <section id="tip" class="edge" aria-labelledby="h-tip" hidden><div class="w"><h2 class="mk" id="h-tip">いまの提案</h2><p id="pri"></p>
 <div class="felt"><ol id="plan"></ol><div class="bf"><button class="b" id="alt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"/></svg>ほかの案</button><button class="t" id="whyb" data-open="why"></button><button class="t" id="avb2" data-open="av"></button></div></div>
@@ -285,6 +303,7 @@ main{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 <div class="sec" id="quick"></div></div></div>
 
 <div class="pane" id="p-log" hidden><div class="w top"><h2 class="mk">今日の記録</h2>
+<div class="who" id="who2" role="group" aria-label="だれの記録か" hidden></div>
 <div class="felt" id="wat"><svg id="cup" viewBox="0 0 92 112" aria-hidden="true"><defs><clipPath id="cc"><path d="M13 12h66l-8 90a6 6 0 0 1-6 5H27a6 6 0 0 1-6-5z"/></clipPath></defs><path d="M10 9h72l-8 94a8 8 0 0 1-8 7H26a8 8 0 0 1-8-7z" fill="#fff" stroke="#fff" stroke-width="15" stroke-linejoin="round"/><path d="M10 9h72l-8 94a8 8 0 0 1-8 7H26a8 8 0 0 1-8-7z" fill="none" stroke="#ecdfd3" stroke-width="15" stroke-dasharray="1.100 2.600"/><path d="M10 9h72l-8 94a8 8 0 0 1-8 7H26a8 8 0 0 1-8-7z" fill="#f8fcfe" stroke="#a9ccdc" stroke-width="3"/><g clip-path="url(#cc)"><g class="lvw" id="lvw" style="transform:translateY(98px)"><path d="M0 10c12-7 24 5 46 0s34 4 46 0v120H0z" fill="#a8d8ec"/><path d="M60 8c12-3 24 4 32 2v120H54c8-40 10-80 6-122z" fill="#83c2dc"/></g></g><path d="M20 26l5 62" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M64 24h12M67 52h7M65 79h7" stroke="#5a8aa0" stroke-width="2.600" stroke-linecap="round"/></svg><div><h3>水分</h3><p class="n" id="wn"></p><p id="wp"></p></div><div id="wq"></div></div>
 <div class="three" id="three"></div>
 <div class="felt" id="tmpc" hidden></div>
@@ -306,6 +325,7 @@ main{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 
 <dialog id="dit" aria-labelledby="tn"><p class="vh lv" role="status"></p><div class="hd"><h2 id="dh">くわしく</h2><button class="x" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="bdy"><div id="ihead"></div><div id="iver"></div><div id="serve"></div><div class="felt" id="adv"></div><div class="felt" id="pair"></div><div class="felt" id="nut"></div>
+<div id="byw" hidden></div>
 <div id="keep"><h4>残っている量</h4><div class="seg" id="mode" role="group" aria-label="残りの数え方"></div><div id="rest"></div>
 <details id="more"><summary>登録内容を直す</summary>
 <label class="fl">名前<input id="ename" maxlength="40"></label>
@@ -316,7 +336,7 @@ main{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 <fieldset id="mynut"><legend></legend><div><label>エネルギー kcal<input id="n0" inputmode="decimal"></label><label>たんぱく質 g<input id="n1" inputmode="decimal"></label><label>脂質 g<input id="n2" inputmode="decimal"></label><label>炭水化物 g<input id="n3" inputmode="decimal"></label><label>食塩相当量 g<input id="n4" inputmode="decimal"></label></div></fieldset>
 <label class="fl">メモ<textarea id="ememo" rows="2" maxlength="200" placeholder="例 2段目の奥、レンジ500Wで2分"></textarea></label>
 <div class="chips" style="margin-top:16px"><button class="b go" id="save">変更を保存</button><button class="t" id="del">棚から消す</button></div></details></div></div>
-<div class="bar"><button class="b go big" id="eat"></button></div></dialog>
+<div class="bar"><p class="ew" hidden></p><button class="b go big" id="eat"></button></div></dialog>
 
 <dialog id="ddi" aria-labelledby="dn"><p class="vh lv" role="status"></p><div class="hd"><h2 id="dk"></h2><button class="x" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="bdy" id="dbody"></div><div class="bar" id="dbar"></div></dialog>
 
@@ -452,6 +472,7 @@ snow:()=>C(32,40,29,'#9fd0e6')+P('M50 17c16 14 13 46-14 52 32 0 36-38 14-52z','#
 sun:()=>L('M32 8v5M32 67v5M0 40h5M59 40h5M10 18l4 4M50 58l4 4M54 18l-4 4M14 58l-4 4','#f3b33f',5)+C(32,40,20,'#ffd257')+P('M44 24c12 10 10 32-9 36 20 0 26-24 9-36z','#f0b437')+L('M19 38c1-5 4-9 8-11','#fff3c4',3.500),
 memo:()=>P('M8 12h48v58c0 1-1 2-2 2H10c-1 0-2-1-2-2z','#c98a5c')+P('M48 12h8v58c0 1-1 2-2 2h-8c3-18 4-40 2-60z','#a86c40')+P('M14 19h36v47H14z','#fffdf8')+P('M22 6h20v12H22z','#d9c4b4')+C(32,8,3.500,'#fff6ea')+L('M21 30h22M21 39h22M21 48h22M21 57h12','#e3a383',3),
 book:()=>P('M32 20C24 12 12 11 4 14v48c8-3 20-2 28 5 8-7 20-8 28-5V14c-8-3-20-2-28 6z','#7fae9a')+P('M32 18c-7-6-16-8-24-6v45c8-2 17 0 24 6z','#fffdf8')+P('M32 18c7-6 16-8 24-6v45c-8-2-17 0-24 6z','#f3e6da')+L('M13 24c4 0 9 1 13 4M13 33c4 0 9 1 13 4M13 42c4 0 9 1 13 4','#e3b59c',2.600)+L('M39 27c3-2 7-3 11-3M39 36c3-2 7-3 11-3M39 45c3-2 7-3 11-3','#d9a78c',2.600)+P('M44 10v14l4-3 4 3V11z','#e2705a'),
+bell:()=>P('M32 8c13 0 18 10 18 22v18l6 9H8l6-9V30C14 18 19 8 32 8z','#ffd257')+P('M40 10c8 4 10 12 10 20v18l6 9H38c5-14 7-32 2-47z','#f0b437')+C(32,64,7,'#e2705a')+C(32,7,4,'#c98a5c')+L('M22 34c0-8 2-13 6-16','#fff3c4',3.500),
 phone:()=>P('M18 6h28c3 0 5 2 5 5v58c0 3-2 5-5 5H18c-3 0-5-2-5-5V11c0-3 2-5 5-5z','#8a6a5e')+P('M46 6c3 0 5 2 5 5v58c0 3-2 5-5 5h-7c4-20 5-46 2-68z','#6f5349')+P('M18 14h28v48H18z','#fff6e6')+P('M41 14h5v48h-7c2-15 3-32 2-48z','#f0dfc6')+P('M32 50c-6-4-11-8-10-14 1-6 8-7 10-2 2-5 9-4 10 2 1 6-4 10-10 14z','#e2705a')+L('M25 35c0-2 1-3 3-3','#ffc0b0',2.200)+L('M29 68h6','#e8cdb9',2.600),
 appic:()=>P('M18 6h28c3 0 5 2 5 5v58c0 3-2 5-5 5H18c-3 0-5-2-5-5V11c0-3 2-5 5-5z','#8a6a5e')+P('M46 6c3 0 5 2 5 5v58c0 3-2 5-5 5h-7c4-20 5-46 2-68z','#6f5349')+P('M18 14h28v48H18z','#fdeadd')+[[21,18,'#f6bf9f'],[34,18,'#cfe3b4'],[34,31,'#fbdc8f'],[21,44,'#bfe0ee'],[34,44,'#f3c9d3']].map(([x,y,c])=>P(`M${x+2} ${y}h5c1 0 2 1 2 2v5c0 1-1 2-2 2h-5c-1 0-2-1-2-2v-5c0-1 1-2 2-2z`,c)).join('')+P('M20 34h12c0 5-2 8-6 8s-6-3-6-8z','#d08b72')+L('M24 31c-1-1 1-2 0-3M28 31c-1-1 1-2 0-3','#dea792',1.600)+L('M29 68h6','#e8cdb9',2.600),
 letter:()=>P('M4 20h56v44c0 2-1 3-3 3H7c-2 0-3-1-3-3z','#fff6e6',k1('#e3cda8',1.200))+P('M60 20v44c0 2-1 3-3 3H40c10-12 17-28 20-47z','#efdcbc')+P('M4 20h56L36 44c-3 3-5 3-8 0z','#ffe3a6',k1('#e3bf7c',1.200))+P('M32 42c4-6 12-3 11 3-1 6-7 9-11 11-4-2-10-5-11-11-1-6 7-9 11-3z','#e2705a')+L('M27 45c0-1 1-2 2-2','#ffc0b0',2.200),
@@ -555,6 +576,8 @@ const HERO=(()=>{const g=`<path d="M4 64h16v13H11c-5 0-8-4-7-13zM124 64h16c1 9-2
 
 // ---- いまの状態
 let ver=0,busy=0,again=false,sig='',ready=false,stale=false,fail=false,items=new Map(),logs=new Map(),sym=[],av=null,avt='',mine=[],TAB='home',ALT=0,PK='',PN={};
+// WHO は、いま開いている人（a か b）。NM は2人の名前、PP は2人の体調と避けるもの。2人分に分かれるのは、GitHubに置いた画面だけ
+let WHO='b',NM=['',''],PP={};const whoL=l=>!WEB||(l.who||'b')===WHO,mlog=()=>[...logs.values()].filter(whoL),nmOf=w=>NM[w==='a'?0:1],mineOk=x=>!WEB||!x.by||x.by===WHO,pm=w=>{const [p,q]=NM.map(n=>[...n][0]||'');return `<i class="pm m${w}" aria-hidden="true">${esc(p===q?w==='a'?1:2:w==='a'?p:q)}</i>`};
 let cur=null,DI=null,INF=null,ED={place:'room',tags:[],genre:'side'},V={amt:1,t:'',ice:0},BY='g',G='',SIDE='m',CAT='',page=0,dkey='',GT='',FQ='',undo,tt,flyk='';
 const pend={},chain={},last={};
 const mq=matchMedia('(min-width:640px)');mq.addEventListener('change',()=>draw());
@@ -595,7 +618,7 @@ const bad=names=>{const o=new Set();for(const n of [].concat(names)){for(const k
 // ---- 棚と、合わせてできるもの
 const list=()=>[...items].map(([id,x])=>({...x,id})),stock=()=>list().filter(x=>x.qty>0);
 const same=(x,n)=>x.name===n||cls(x.name)===cls(n)&&(x.name.includes(n)||n==='おかゆ'&&/^白がゆ$/.test(x.name));
-const have1=a=>{const L=stock().filter(x=>!old(x)&&!bad(x.name).length).sort((x,y)=>unsure(x)-unsure(y));for(const n of a){const x=L.find(x=>x.name===n)||L.find(x=>same(x,n));if(x)return x}};
+const have1=a=>{const L=stock().filter(x=>mineOk(x)&&!old(x)&&!bad(x.name).length).sort((x,y)=>unsure(x)-unsure(y));for(const n of a){const x=L.find(x=>x.name===n)||L.find(x=>same(x,n));if(x)return x}};
 const onList=n=>[...items.values()].some(x=>x.name===n&&!(x.qty>0)&&!x.skip);
 const months=s=>{s=String(s||'').normalize('NFKC');const r=s.match(/^\D*(\d+)\D*[~〜-]\D*(\d+)\D*$/);if(r){const o=[];for(let m=+r[1],i=0;i<12;i++,m=m%12+1){o.push(m);if(m===+r[2])break}return o}return (s.match(/\d+/g)||[]).map(Number)};
 const TE={n:'そのまま',y:'お湯だけ',r:'レンジだけ',m:'混ぜるだけ',k:'のせるだけ',d:'鍋で煮るだけ'},CT={m:{'':'すべて',r:'常温',c:'カップ、粉末',z:'冷凍',d:'冷蔵',v:'飲みもの'},h:{'':'すべて',mk:'混ぜる、のせる',ry:'レンジ、お湯',d:'鍋で煮る'}};
@@ -614,8 +637,8 @@ const EASE={n:0,y:1,m:1,k:1,r:1.2,d:2.5};
 const DM=['卵がゆ','パックご飯の卵がゆ','パンのコーンスープひたし','コーンスープリゾット','たまねぎスープの雑炊','お茶漬けごはん','パックご飯のおかゆ','やわらか煮込みうどん','豆腐がゆ','貝汁のおかゆ','鍋の汁で雑炊','卵とじうどん','コーンスープがゆ','梅干しのせおかゆ','パンのミルクひたし','焼きおにぎり茶漬け'],DP2=['卵がゆ','パックご飯の卵がゆ','たまねぎのかきたまスープ','豆腐がゆ','レンジ湯豆腐','豆腐入りたまごスープ','卵とじうどん','やわらか煮込みうどん','豆腐入り貝汁'];
 const nth=(L,i)=>L.length?L[i%L.length]:null;
 function plan(){
- const S=stock().filter(x=>!old(x)&&!info(x).med&&!bad(x.name).length),H=homes(),only=sym.length===1&&sym[0]==='o',cold=sym.includes('c')&&!sym.some(k=>'tsf'.includes(k));
- const ate=new Set([...logs.values()].filter(l=>Date.now()-l.at<864e5).map(l=>l.base)),rep=n=>ate.has(n)?.7:0;
+ const S=stock().filter(x=>mineOk(x)&&!old(x)&&!info(x).med&&!bad(x.name).length),H=homes(),only=sym.length===1&&sym[0]==='o',cold=sym.includes('c')&&!sym.some(k=>'tsf'.includes(k));
+ const ate=new Set(mlog().filter(l=>Date.now()-l.at<864e5).map(l=>l.base)),rep=n=>ate.has(n)?.7:0;
  const one=x=>({n:x.name,it:x,k:'i'}),dish=x=>({n:x.n,di:x,k:'d'}),sameBase=(a,b)=>a&&b&&a.n===b.n;
  const ord=[...new Set(AR.filter(k=>sym.includes(k)).flatMap(k=>DPO[k]))],rank=x=>{const i=ord.findIndex(n=>same(x,n)||x.name===n);return (i<0?50:i)+(unsure(x)?1.5:0)},ck=x=>x&&unsure(x)?.6:0;
  const dr=S.filter(x=>isDrink(x)).sort((a,b)=>rank(a)-rank(b)),dr2=dr.filter(x=>lv(x)===2),dr1=dr.filter(x=>lv(x)===1&&cls(x.name)!=='os1');
@@ -632,7 +655,7 @@ function plan(){
  return {drink:drink&&one(drink),bite:bite&&one(bite),main,add,more:[dr2.length||dr1.length,bites.length,mains.length,pr.length].some(n=>n>1)};
 }
 const STEP=()=>{const s=sym.includes('s'),soft=sym.some(k=>'taf'.includes(k));return s?[['まず飲む','drink'],['吐き気が'+B+'おさまったら','main'],['落ち着いてきたら','add'],['ひと口なら','bite']]:soft?[['まず飲む','drink'],['ひと口なら','bite'],['食べられそうなら','main'],['もう少し'+B+'いけるなら','add']]:[['飲む','drink'],['食べる','main'],['足すなら','add'],['デザートに','bite']]};
-const today=()=>[...logs.values()].filter(x=>x.at>=ds());
+const today=()=>mlog().filter(x=>x.at>=ds());
 const isWater=l=>l.base==='水分'||info({name:l.base}).u==='ml'||[...items.values()].some(i=>i.name===l.base&&info(i).u==='ml');
 const bestT=d=>{const tp=d.tp||'';if(!tp)return '';for(const k of [sym.includes('s')&&'n',sym.includes('t')&&'w',sym.includes('c')&&'h',sym.includes('f')&&'c'])if(k&&tp.includes(k))return k;return tp.includes('n')?'n':tp[0]};
 const startV=x=>{const d=info(x),n=last[x.name];return n&&!sym.length?{...n}:{amt:d.p[!d.med&&(d.u==='ml'?sym.includes('s'):sym.some(k=>'tasf'.includes(k)))?0:1],t:bestT(d),ice:0}};
@@ -648,17 +671,18 @@ const put=(id,x)=>{const o=items.get(id);if(x&&o&&unsure(x)&&x.memo===o.memo&&(x
 // 何品かを、1回でまとめて保存する
 function putMany(L){sig='';ver++;busy++;if(stale)again=true;stat();for(const {id,...x} of L)items.set(id,x);
  return Promise.all(Object.values(chain)).then(()=>call('saveItems',JSON.stringify(L),'')).then(()=>{if(GAS)warn('')},()=>{warn('保存できませんでした。通信を確認して、もう一度お願いします。');again=true}).finally(()=>{ver++;busy--;stat();if(again&&!busy){again=false;load()}})}
-const putLog=(id,x)=>{if(x)logs.set(id,x);else logs.delete(id);write('log/'+id,x)};
-const saveNow=()=>write('state/now',{sym,av,avt,at:Date.now()});
+const putLog=(id,x)=>{if(x)x={who:WHO,...x};if(x)logs.set(id,x);else logs.delete(id);write('log/'+id,x)};
+const saveNow=()=>{PP[WHO]={sym,av,avt};write('state/now'+(WEB?'-'+WHO:''),{sym,av,avt,at:Date.now()})};
 function toast(h,f){const T=$('toast');T.hidden=true;T.firstChild.innerHTML=h;T.lastChild.hidden=!f;undo=f;const o=[...document.querySelectorAll('dialog[open]')].filter(d=>!d.leaving).pop();(o||document.body).append(T);T.hidden=false;const v=o?o.querySelector('.lv'):document.querySelector('body>.lv');v.textContent='';setTimeout(()=>{v.textContent=T.firstChild.textContent.replaceAll(B,'')},80);clearTimeout(tt);tt=setTimeout(()=>T.hidden=true,f?9000:4500)}
 $('toast').lastChild.onclick=()=>{$('toast').hidden=true;const f=undo;undo=null;if(f){f();draw()}};
 const full=x=>mode(x)==='l'?{...x,qty:1,lvl:'c'}:{...x,qty:(info(x).u==='粒'?info(x).p[2]:1)*Math.max(1,x.need||1)};
 const fromD=n=>{const f=D[n];return {name:n,kind:f.kind,color:f.color,place:f.place,tags:[],genre:f.g}};
 const fromAny=n=>{if(D[n])return fromD(n);const m=MK[n],[k,c]=look({name:n});if(m)return {name:n,kind:k,color:c,place:{z:'freezer',d:'fridge',v:'drink'}[m.cat]||'room',tags:[],genre:info({name:n}).g};
  return {name:n,kind:k,color:c,place:/ユンケル|茶$|水$|ジュース/.test(n)?'drink':/冷凍|アイス|氷/.test(n)?'freezer':/カップ|レトルト|缶|パン|スープ|飴|ティッシュ|マスク|シート|袋/.test(n)?'room':'fridge',tags:[],genre:''}};
-function addItem(o){const e=[...items].find(([,x])=>x.name===o.name);if(e){const [id,x]=e;put(id,{...(x.qty>0?mode(x)==='l'?{...x,lvl:'c'}:{...x,qty:r2(x.qty+1)}:full({...x,need:1})),skip:false,need:1});return id}const id=uid();put(id,{...base0,qty:1,...o});return id}
+const byNew=n=>[...items.values()].some(x=>x.name===n)?{by:WHO}:{};
+function addItem(o){const e=[...items].find(([,x])=>x.name===o.name&&mineOk(x));if(e){const [id,x]=e;put(id,{...(x.qty>0?mode(x)==='l'?{...x,lvl:'c'}:{...x,qty:r2(x.qty+1)}:full({...x,need:1})),skip:false,need:1});return id}const id=uid();put(id,{...base0,qty:1,...o,...byNew(o.name)});return id}
 // 買い足しに入れる。戻り値は、元に戻す手順
-function want(n){const e=[...items].find(([,x])=>x.name===n);if(e){const [id,x]=e;if(x.qty>0)return null;put(id,{...x,skip:false,need:Math.max(1,x.need||1)});return ()=>put(id,x)}const id=uid();put(id,{...base0,...fromAny(n),qty:0});return ()=>put(id,null)}
+function want(n){const e=[...items].find(([,x])=>x.name===n&&mineOk(x));if(e){const [id,x]=e;if(x.qty>0)return null;put(id,{...x,skip:false,need:Math.max(1,x.need||1)});return ()=>put(id,x)}const id=uid();put(id,{...base0,...fromAny(n),qty:0,...byNew(n)});return ()=>put(id,null)}
 // 食べた、飲んだ。残りも減らして、元に戻す手順を返す
 function useItem(id,v){const x=items.get(id);if(!x)return null;const d=info(x),cut=mode(x)==='n'&&!bulk(d.u)&&d.u!=='皿分',q=cut?Math.max(0,r2(x.qty-v.amt)):x.qty,l=uid(),ch=cut||unsure(x);putLog(l,{name:x.name+' '+how(x,v),base:x.name,amt:v.amt,at:Date.now()});last[x.name]={...v};if(ch)put(id,{...x,qty:q,skip:false,memo:unsure(x)?'':x.memo});return {q,cut,u:d.u,undo:()=>{putLog(l,null);if(ch)put(id,x)}}}
 function useDish(h){const w=withStock(h),bk=[],l=uid();if(h.g==='h')w.got.forEach((g,i)=>{const use=h.w[i].use;if(!g||!use||mode(g)!=='n')return;const {id,...x}=g;bk.push([id,items.get(id)]);put(id,{...x,qty:Math.max(0,r2(x.qty-use)),skip:false})});putLog(l,{name:h.n,base:h.n,amt:1,at:Date.now()});return ()=>{putLog(l,null);bk.forEach(([id,x])=>put(id,x))}}
@@ -678,7 +702,7 @@ const listJ=(L,n=2)=>L.slice(0,n).map(nb).join('、'+B);
 
 // ---- 提案の画面
 const SPOT=[[1,0],[85,0],[18,22],[84,50],[1,54],[69,14]];
-function fly(){const L=stock().filter(x=>!info(x).med&&(!sym.length||lv(x)===2&&!bad(x.name).length&&!old(x))).sort((a,b)=>dh(a.name)-dh(b.name)).slice(0,SPOT.length),k=L.map(x=>x.id).join();if(k===flyk)return;flyk=k;
+function fly(){const L=stock().filter(x=>mineOk(x)&&!info(x).med&&(!sym.length||lv(x)===2&&!bad(x.name).length&&!old(x))).sort((a,b)=>dh(a.name)-dh(b.name)).slice(0,SPOT.length),k=L.map(x=>x.id).join();if(k===flyk)return;flyk=k;
  put$('fly',L.map((x,i)=>`<button tabindex="-1" data-i="${esc(x.id)}" style="left:${SPOT[i][0]}%;top:${SPOT[i][1]}%;animation-delay:${-i*.7}s;animation-duration:${3.8+i%3*.7}s">${art(x)}</button>`).join(''))}
 function rHome(){
  const have=stock(),P=PN=sym.length&&ready?plan():{};
@@ -693,7 +717,7 @@ function rHome(){
  put$('sym',Object.entries(SYM).map(([k,v])=>`<button class="b" data-f="s${k}" data-s="${k}" aria-pressed="${sym.includes(k)}">${pic(SIC[k])}<span>${v}</span></button>`).join(''));
  const A0=[...(av||[]).map(k=>AV[k]),...wordsOf()];
  const at=A0.length?'避けるもの　'+A0.map(esc).join('、'+B):av?'避けるもの　なし':'食べられないものを'+B+'選んでおく';put$('avb',`${I.no}<u>${at}</u>`);$('avb').hidden=!ready||sym.length>0;put$('avb2',at);
- fly();rPlan(P);rIdeas()}
+ if(WEB){rCall();rWho('who')}fly();rPlan(P);rIdeas()}
 function rPlan(P){
  const on=!!(sym.length&&ready);fold($('tip'),on);if(!on){PK='';return}
  const L0=AR.filter(k=>sym.includes(k)),pr=DT.PRI[L0[0]],used=new Set(pr[1].split(' '));put$('pri',pr[0]);
@@ -728,13 +752,14 @@ function rIdeas(){
 const soonest=(a,b)=>(left(a.exp)??999)-(left(b.exp)??999);
 const badge=x=>mode(x)==='l'?`<span class="n">${LV[lvl(x)]}</span>`:`<span class="n">${r2(+x.qty)}${info(x).u==='粒'?'粒':''}</span>`;
 function shelf(title,r){const c=mq.matches?8:4,w=x=>bad(x.name).length||old(x)?-2:!sym.length||info(x).med?0:lv(x);r.sort((a,b)=>w(b)-w(a)||soonest(a,b)||String(a.name).localeCompare(b.name,'ja'));
- return `<div class="sh" data-key="g${title}"><h3>${title}</h3><div class="row">${r.map(x=>{const l=left(x.exp),t=soonT(x),b=bad(x.name).length,v=w(x),no=b||old(x)||sym.length&&!info(x).med&&v===0,sm=b?'避けるもの':t||(sym.length&&!info(x).med&&v===0?'控えめに':unsure(x)?'確かめる':'');
- return `<button class="it${no?' no':''}" data-key="i${esc(x.id)}" data-i="${esc(x.id)}" aria-label="${esc(x.name)}、残り${mode(x)==='l'?LV[lvl(x)]:r2(+x.qty)}${sm?'、'+sm:''}${sym.length&&v===2?'、いまの体調に向いています':''}">${art(x)}${badge(x)}${sym.length&&v===2?`<span class="fitm">${I.ok}</span>`:''}<span class="bd"></span><b>${nb(x.name)}</b><small class="${b||l!==null&&l<=2?'hot':''}">${sm}</small></button>`}).join('')}${'<div class="gap"><span class="bd"></span></div>'.repeat((c-r.length%c)%c)}</div></div>`}
+ return `<div class="sh" data-key="g${title}"><h3>${title}</h3><div class="row">${r.map(x=>{const l=left(x.exp),t=soonT(x),b=bad(x.name).length,v=mineOk(x)?w(x):1,no=b||old(x)||sym.length&&!info(x).med&&v===0,sm=b?'避けるもの':t||(sym.length&&!info(x).med&&v===0?'控えめに':unsure(x)?'確かめる':'');
+ return `<button class="it${no?' no':''}" data-key="i${esc(x.id)}" data-i="${esc(x.id)}" aria-label="${WEB&&x.by?esc(nmOf(x.by))+'の':''}${esc(x.name)}、残り${mode(x)==='l'?LV[lvl(x)]:r2(+x.qty)}${sm?'、'+sm:''}${sym.length&&v===2?'、いまの体調に向いています':''}">${art(x)}${badge(x)}${sym.length&&v===2?`<span class="fitm">${I.ok}</span>`:''}${WEB&&x.by?pm(x.by):''}<span class="bd"></span><b>${nb(x.name)}</b><small class="${b||l!==null&&l<=2?'hot':''}">${sm}</small></button>`}).join('')}${'<div class="gap"><span class="bd"></span></div>'.repeat((c-r.length%c)%c)}</div></div>`}
 function rShelf(){
  const have=stock(),key=BY==='g'?ge:x=>PL[x.place]?x.place:'room',L=BY==='g'?GE:PL,ks=Object.keys(L).filter(k=>have.some(x=>key(x)===k));
- const fitN=x=>lv(x)===2&&!info(x).med&&!old(x)&&!bad(x.name).length,goN=x=>!!info(x).go&&!old(x)&&!info(x).med;
+ const fitN=x=>mineOk(x)&&lv(x)===2&&!info(x).med&&!old(x)&&!bad(x.name).length,goN=x=>!!info(x).go&&!old(x)&&!info(x).med;
+ const bys=WEB?['a','b'].filter(w=>have.some(x=>x.by===w)):[];if(/^@[ab]$/.test(G)&&!bys.includes(G[1]))G='';
  if(G==='@fit'&&!sym.length||G&&G[0]!=='@'&&!ks.includes(G))G='';
- const F={'':'すべて',...(sym.length?{'@fit':`<span class="fitm">${I.ok}</span>いま向いている`}:{}),'@go':'そのまま食べられる',...Object.fromEntries(ks.map(k=>[k,L[k]]))},show=have.filter(x=>G==='@fit'?fitN(x):G==='@go'?goN(x):!G||key(x)===G);
+ const F={'':'すべて',...(sym.length?{'@fit':`<span class="fitm">${I.ok}</span>いま向いている`}:{}),...Object.fromEntries(bys.map(w=>['@'+w,pm(w)+esc(nmOf(w))+'の'])),'@go':'そのまま食べられる',...Object.fromEntries(ks.map(k=>[k,L[k]]))},show=have.filter(x=>G==='@fit'?fitN(x):G==='@go'?goN(x):G==='@a'||G==='@b'?x.by===G[1]:!G||key(x)===G);
  const U=have.filter(unsure).length;$('ckb').hidden=!U;put$('ckb',U?`${pic('memo')}<span>写真では${B}分からなかったものが、${B}${U}品あります<small>家にあるか、${B}確かめる</small></span>${I.go}`:'');
  $('cnt').textContent=have.length?have.length+'種類':'';$('by').hidden=!have.length;$('gen').hidden=!have.length;put$('by',seg({g:'ジャンル',p:'置き場所'},BY,'by'));put$('gen',have.length?seg(F,G,'gn'):'');
  put$('cab',!ready?'':!have.length?`<div class="emp" data-key="emp" style="padding:34px 16px">${pic('bowl')}<h3>何があるか、${B}覚えてなくて${B}大丈夫</h3><p>絵をタップするだけで、${B}棚に並びます。</p><button class="b go" data-open="add" style="margin-top:16px">家にあるものを選ぶ</button></div>`:show.length?ks.filter(k=>show.some(x=>key(x)===k)).map(k=>shelf(L[k],show.filter(x=>key(x)===k))).join(''):`<p id="none" data-key="none">${G==='@fit'?`いまの体調に向いているものが、${B}棚にありません。${B}「提案」の画面で、${B}買い足すものを${B}選べます。`:`そのまま食べられるものが、${B}棚にありません。`}</p>`)}
@@ -743,17 +768,18 @@ function rShelf(){
 const buyL=()=>list().filter(x=>!(x.qty>0)&&!x.skip);
 function rBuy(){
  const L=buyL();put$('bsub',L.length?`丸を押すと、${B}棚に入ります`:'');
- put$('buy',L.length?L.map(x=>{const d=info(x),n=Math.max(1,x.need||1),id=esc(x.id),s=d.sh?SHOP[d.sh[0]]:'';return `<li data-key="b${id}"><button class="ck" data-b="${id}" data-f="ck${id}" aria-label="${esc(x.name)}を買った"></button><button class="nmb" data-i="${id}" data-f="nm${id}">${art(x)}<span><b>${nb(x.name)}</b>${s?`<small>${s}</small>`:''}</span></button><div class="stp"><button data-nd="-1" data-id="${id}" data-f="n-${id}" aria-label="${n>1?'1つ減らす':esc(x.name)+'をリストから外す'}">${n>1?I.mi:I.x}</button><output>${n}</output><button data-nd="1" data-id="${id}" data-f="n+${id}" aria-label="1つ増やす">${I.pl}</button></div></li>`}).join(''):`<li data-key="none" class="emp" style="display:block">${pic('bag')}<h3>いまは、ありません</h3><p>使い切ったものは、${B}自動でここに${B}並びます。${B}下から足すことも${B}できます。</p></li>`);
+ put$('buy',L.length?L.map(x=>{const d=info(x),n=Math.max(1,x.need||1),id=esc(x.id),s=d.sh?SHOP[d.sh[0]]:'';return `<li data-key="b${id}"><button class="ck" data-b="${id}" data-f="ck${id}" aria-label="${esc(x.name)}を買った"></button><button class="nmb" data-i="${id}" data-f="nm${id}">${art(x)}<span><b>${nb(x.name)}</b>${s||WEB&&x.by?`<small>${WEB&&x.by?pm(x.by)+esc(nmOf(x.by))+'の　':''}${s}</small>`:''}</span></button><div class="stp"><button data-nd="-1" data-id="${id}" data-f="n-${id}" aria-label="${n>1?'1つ減らす':esc(x.name)+'をリストから外す'}">${n>1?I.mi:I.x}</button><output>${n}</output><button data-nd="1" data-id="${id}" data-f="n+${id}" aria-label="1つ増やす">${I.pl}</button></div></li>`}).join(''):`<li data-key="none" class="emp" style="display:block">${pic('bag')}<h3>いまは、ありません</h3><p>使い切ったものは、${B}自動でここに${B}並びます。${B}下から足すことも${B}できます。</p></li>`);
  $('copy').hidden=!L.length;$('nbuy').hidden=!L.length;const n0=+$('nbuy').textContent||0;$('nbuy').textContent=L.length||'';if(ready&&L.length>n0&&!RM.matches)$('nbuy').animate([{transform:'scale(.6)'},{transform:'none'}],{duration:300,easing:EO});
  const C=['OS-1','ゼリー飲料','白がゆ','麦茶','ポカリ','バニラアイス','茶碗蒸し','豆腐','うどん','たまごスープ'],have=n=>stock().some(x=>x.name===n||cls(x.name)&&cls(x.name)===cls(n))||onList(n)||bad(n).length,ok=n=>!sym.length||AR.some(k=>sym.includes(k)&&E[cls(n)]?.[k][0]===2)&&!sym.some(k=>E[cls(n)]?.[k][0]===0);
  const Q=[...C.filter(n=>!have(n)&&ok(n)).slice(0,4).map(n=>[n]),...DT.GOODS.filter(([n])=>!onList(n)&&!stock().some(x=>x.name===n)).slice(0,4)];
  put$('quick',Q.length?`<h3>かぜの日に、${B}あると助かるもの</h3><div class="cs">${Q.map(([n])=>`<button class="b" data-w="${esc(n)}" data-f="q${esc(n)}">${art({name:n})}<span>${nb(n)}</span>${I.pl}</button>`).join('')}</div>`:'')}
 
 // ---- 記録の画面
-const temps=h=>[...logs.values()].filter(l=>l.base==='体温'&&l.amt>30&&Date.now()-l.at<h*36e5).sort((a,b)=>a.at-b.at);
-const lastOf=f=>[...logs.values()].filter(f).sort((a,b)=>b.at-a.at)[0];
+const temps=h=>mlog().filter(l=>l.base==='体温'&&l.amt>30&&Date.now()-l.at<h*36e5).sort((a,b)=>a.at-b.at);
+const lastOf=f=>mlog().filter(f).sort((a,b)=>b.at-a.at)[0];
 const wh=t=>(t>=ds()?'':t>=ds()-864e5?'昨日 ':md(t)+' ')+hm(t),lname=l=>l.base==='薬'?l.name.replace(/^薬\s+/,''):l.name;
 function rLog(){
+ if(WEB)rWho('who2');
  const W=today().filter(isWater),ml=W.reduce((a,l)=>a+(+l.amt||0),0),z=lastOf(isWater);
  put$('wn',`${ml}<small>ml</small>`);put$('wp',(z?`最後は${wh(z.at)}、${B}${ago(z.at)}`:'まだ記録が'+B+'ありません')+`<br><small>ふだんの日の${B}目安は${B}1200ml</small>`);
  $('lvw').style.transform=`translateY(${ml?Math.max(14,107-83*ml/1200)-10:104}px)`;
@@ -761,10 +787,10 @@ function rLog(){
  const t=lastOf(l=>l.base==='体温'),m=lastOf(l=>l.base==='薬'||/ユンケル/.test(l.base));
  put$('three',`<button class="tile" data-open="tmp" data-f="ttmp">${pic('thermo')}<span>体温<small>${t?(+t.amt).toFixed(1)+'℃<br>'+wh(t.at):'記録する'}</small></span></button><button class="tile" data-open="med" data-f="tmed">${pic('pill')}<span>薬<small>${m?wh(m.at)+'<br>'+ago(m.at):'記録する'}</small></span></button><button class="tile" data-open="memo" data-f="tmemo">${pic('memo')}<span>病院で${B}伝えるメモ<small>まとめて見る</small></span></button>`);
  const Tm=temps(96);$('tmpc').hidden=Tm.length<2;if(Tm.length>1)put$('tmpc',`<h3>体温の動き<small>${md(Tm[0].at)}から</small></h3>`+chart(Tm));
- const Q=[...logs].map(([id,x])=>({...x,id})).filter(x=>x.at>=ds()-2*864e5).sort((a,b)=>b.at-a.at);let pd='';
- put$('tl',Q.map(x=>{const d=x.at>=ds()?'今日':x.at>=ds()-864e5?'昨日':md(x.at),o=d!==pd?`<li class="d" data-key="d${d}">${d}</li>`:'';pd=d;const ic=x.base==='体温'?pic('thermo'):x.base==='薬'?pic('pill'):x.base==='水分'?pic('water','#d6edf7'):art({name:x.base});
+ const Q=[...logs].map(([id,x])=>({...x,id})).filter(x=>whoL(x)&&x.at>=ds()-2*864e5).sort((a,b)=>b.at-a.at);let pd='';
+ put$('tl',Q.map(x=>{const d=x.at>=ds()?'今日':x.at>=ds()-864e5?'昨日':md(x.at),o=d!==pd?`<li class="d" data-key="d${d}">${d}</li>`:'';pd=d;const ic=x.base==='体温'?pic('thermo'):x.base==='薬'?pic('pill'):x.base==='ほしい'?pic('bell'):x.base==='水分'?pic('water','#d6edf7'):art({name:x.base});
   return o+`<li class="r" data-key="${esc(x.id)}"><time>${hm(x.at)}</time>${ic}<span>${nb(lname(x))}</span><button class="x" data-l="${esc(x.id)}" aria-label="${esc(x.name)}の記録を消す">${I.x}</button></li>`}).join('')||`<li class="emp" data-key="none"><p>食べたもの、飲んだものが、${B}時間の順に${B}並びます。</p></li>`);
- put$('lks',[['doc','thermo'],['drk','water'],['keep','tapper'],['iso','mask'],['av','egg'],['why','book'],['upd','letter'],...(WEB?[['shr','phone'],...(APP?[]:[['hs','appic']])]:[])].map(([k,i])=>`<button class="lk" data-open="${k}" data-f="l${k}">${pic(i,i==='egg'?'#f3c9a4':i==='tapper'?'#f6b26b':'#d6edf7')}<span>${INFOT[k]||DT.INFO[k][0]}</span>${I.go}</button>`).join(''))}
+ put$('lks',[...(WEB?[['bell','bell']]:[]),['doc','thermo'],['drk','water'],['keep','tapper'],['iso','mask'],['av','egg'],['why','book'],['upd','letter'],...(WEB?[['who','memo'],['shr','phone'],...(APP?[]:[['hs','appic']])]:[])].map(([k,i])=>`<button class="lk" data-open="${k}" data-f="l${k}">${pic(i,i==='egg'?'#f3c9a4':i==='tapper'?'#f6b26b':'#d6edf7')}<span>${INFOT[k]||DT.INFO[k][0]}</span>${I.go}</button>`).join(''))}
 function chart(T){const W=320,H=116,x0=Math.min(T[0].at,Date.now()-6*36e5),x1=Date.now(),lo=Math.min(36,Math.floor(Math.min(...T.map(t=>t.amt)))),hi=Math.max(39,Math.ceil(Math.max(...T.map(t=>t.amt)))),X=t=>30+(W-44)*(t-x0)/(x1-x0||1),Y=v=>12+(H-30)*(hi-v)/(hi-lo),P=T.map(t=>[X(t.at),Y(t.amt)]),mx=T.reduce((a,t)=>t.amt>a.amt?t:a),ls=T[T.length-1];
  const g=[];for(let v=lo;v<=hi;v++)g.push(`<path d="M30 ${Y(v)}H${W}" stroke="#efd3c1" stroke-dasharray="4 4"/><text x="24" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#7f5c51">${v}</text>`);
  const lab=(Math.abs(X(mx.at)-X(ls.at))<34?[ls]:[mx,ls]).map(t=>`<text x="${Math.min(W-16,Math.max(46,X(t.at)))}" y="${Y(t.amt)-9}" text-anchor="middle" font-size="13" font-weight="700" fill="#5a3f37">${(+t.amt).toFixed(1)}</text>`).join('');
@@ -813,6 +839,77 @@ const WPG={
 async function send(){const url=here()+'?openExternalBrowser=1#s='+LINK;if(navigator.share)try{await navigator.share({title:'かぜの日の棚',url});return}catch(e){if(e.name==='AbortError')return}copy(url)}
 const webTap=d=>{if(d.gok){LS.set(GKEY,'1');$('dinf').close();draw();return true}if(d.relink){$('dinf').close();ask();return true}if(d.send){send();return true}return false};
 
+// ---- お知らせ（スマホの通知）と「今ほしい」。GitHubに置いた画面だけの部品
+const MKEY='kaze-tana-me',BKEY='kaze-tana-bell',PKEY='kaze-tana-who',js=(k,d)=>{try{return JSON.parse(LS.get(k))||d}catch{return d}};
+const ME=LS.get(MKEY)||(LS.set(MKEY,uid()),LS.get(MKEY))||uid();
+// ---- 2人分の画面
+let MEP=/^[ab]$/.test(LS.get(PKEY))?LS.get(PKEY):'',NEXT='',picked=false,PW='';
+const ill=w=>(PP[w]?.sym||[]).length>0,other=w=>w==='a'?'b':'a';
+// 開いたときに出す人：自分がかぜなら自分、相手だけがかぜなら相手
+const firstWho=()=>{if(picked)return;picked=true;WHO=MEP?ill(MEP)||!ill(other(MEP))?MEP:other(MEP):ill('b')||!ill('a')?'b':'a';useWho(PP[WHO])};
+const symT=w=>{const L=PP[w]?.sym||[];return L.length?strip(SYM[L[0]]).split('、')[0]+(L.length>1?` ほか${L.length-1}`:''):'未選択'};
+function rWho(id){const e=$(id);e.hidden=!ready;if(ready)put$(id,['a','b'].map(w=>`<button class="b" data-pw="${w}" data-f="${id}${w}" aria-pressed="${WHO===w}">${pm(w)}<span><b>${esc(nmOf(w))}</b><small>${symT(w)}</small></span></button>`).join(''))}
+const askWho=k=>{if(/^(wish|bell)$/.test(k)&&!MEP){NEXT=k;k='who'}else if(k!=='who')NEXT='';if(k==='who')PW=MEP;return k};
+function swWho(w){if(w===WHO)return;WHO=w;useWho(PP[w]);ALT=0;page=0;PK='';draw()}
+function whoSave(){const n=[0,1].map(i=>$('nm'+i).value.trim().slice(0,8));if(!PW){toast(`このスマホを使う人を${B}選んでください`);return}if(n.some(x=>!x)){$('nm'+n.findIndex(x=>!x)).focus();return}
+ if(n.join('\n')!==NM.join('\n')){NM=n;write('state/names',{names:n})}const ch=PW!==MEP;MEP=PW;LS.set(PKEY,MEP);if(ch){picked=false;firstWho();if(BOK())bset({p:MEP})}$('dinf').close();draw();const k=NEXT;NEXT='';if(k)setTimeout(()=>openInfo(k),420);else toast('決めました')}
+
+const DEF={mw:'',wish:true,water:120,temp:false,exp:false,med:[]};let BP={...DEF,...js(BKEY,{}).pref},BON=!!js(BKEY,{}).on,BKQ='',BER='',BBY=false,BAGO=false;
+const PUSH='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,DEN=()=>PUSH&&Notification.permission==='denied',BOK=()=>BON&&PUSH&&Notification.permission==='granted';
+const bsave=()=>LS.set(BKEY,JSON.stringify({on:BON,pref:BP}));
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),sameKey=(a,b)=>{if(!a)return false;const x=new Uint8Array(a);return x.length===b.length&&x.every((v,i)=>v===b[i])};
+const BNG={old:`GASのコードが${B}前の版のようです。${B}新しいコードに貼り替えて、${B}「新バージョン」で${B}デプロイしてください。`,perm:`GASの許可が${B}まだのようです。${B}GASの画面で「setup」を${B}実行して、${B}許可してください。`,sw:`GitHubに「sw.js」が${B}見つかりません。${B}名前が sw.js に${B}なっているか、${B}確かめてください。`,net:`つながりませんでした。${B}電波のよい場所で、${B}もう一度押してください。`,srv:`GASの中で、${B}うまく動きませんでした。${B}少し待って、${B}もう一度押してください。`,no:`通知が、${B}許可されませんでした。`};
+const bwhy=e=>{const m=String(e?.message||'');return e?.k==='sw'||e?.k==='no'?e.k:e?.k==='old'||/使えない操作/.test(m)?'old':e?.k==='srv'?/権限|許可|承認|permission|authoriz/i.test(m)?'perm':'srv':'net'};
+const reg=async()=>{try{await navigator.serviceWorker.register('sw.js');return await Promise.race([navigator.serviceWorker.ready,new Promise((_,n)=>setTimeout(()=>n(Error('遅い')),12000))])}catch(e){throw Object.assign(new Error(e.message),{k:navigator.onLine===false?'net':'sw'})}};
+// 受け取り先を用意して、GASに知らせる
+async function bind(){const r=await reg(),key=(BKQ||(BKQ=(await post('bell',['key',ME])).key)),K=b64u(key);let s=await r.pushManager.getSubscription();if(s&&!sameKey(s.options?.applicationServerKey,K)){await s.unsubscribe();s=null}
+ if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:K});await post('bell',['set',ME,JSON.stringify({sub:s.toJSON(),pref:{...BP,p:MEP,mw:BP.mw||MEP}})])}
+const breset=()=>{if($('dinf').open&&INF==='bell')rInfo()};
+async function bellOn(){if(BBY)return;BER='';let ask;try{ask=Notification.requestPermission()}catch(e){ask=Promise.reject(e)}BBY=true;breset();
+ try{if(await ask!=='granted')throw Object.assign(new Error('no'),{k:'no'});await bind();BON=true;bsave();BBY=false;breset();draw();await bellTest()}catch(e){BBY=false;BER=bwhy(e);breset()}}
+async function bellTest(){try{const c=await post1('bell',['test',ME],LINK);BER='';if(c>=200&&c<300)toast(`試しのお知らせを${B}送りました`);else toast(`送れませんでした。${B}番号は ${c||0} です`)}catch(e){BER=bwhy(e)}breset()}
+async function bellOff(){BON=false;bsave();breset();draw();try{const r=await navigator.serviceWorker.getRegistration();await(await r?.pushManager.getSubscription())?.unsubscribe()}catch{}try{await post('bell',['off',ME]);toast(`この端末のお知らせを${B}止めました`)}catch{toast(`電波がないため、${B}止めたことを${B}伝えられませんでした`)}}
+let BT;const bset=o=>{BP={...BP,...o};bsave();breset();clearTimeout(BT);BT=setTimeout(async()=>{try{await bind();BER=''}catch(e){BER=bwhy(e)}breset()},600)};
+// 開くたびに、受け取り先が変わっていないかを確かめておく
+const bcheck=()=>{if(BOK()&&LINK&&!BAGO){BAGO=true;bind().catch(()=>{BAGO=false})}};
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='push')load()});
+
+// ---- 今ほしい
+const WL=[['水かお茶がほしい','water','#d6edf7'],['温かい飲みものがほしい','cocoa'],['冷たいものがほしい','ice'],['ゼリーがほしい','jelly'],['おかゆがほしい','bowl'],['冷却シートがほしい','sheet'],['薬を持ってきてほしい','pill'],['寒いので毛布がほしい','snow'],['そばに来てほしい','sun']];
+const wishes=()=>[...logs].map(([id,x])=>({...x,id,mine:x.who===MEP})).filter(x=>x.base==='ほしい'&&(x.amt?x.mine&&Date.now()-x.at<36e5:Date.now()-x.at<6*36e5)).sort((a,b)=>b.at-a.at).slice(0,3);
+const BELL=SV('M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4');
+function rCall(){const c=$('call');c.hidden=!ready;if(!ready)return;
+ put$('call',wishes().map(x=>`<div class="wl felt" data-key="w${esc(x.id)}">${pm(x.who||'b')}<p><b>${esc(x.name)}</b><small>${esc(nmOf(x.who||'b'))}　${hm(x.at)}　${x.mine?x.amt?'「行くね」と返事がありました':'伝えました':ago(x.at)}</small></p>${x.amt?'':x.mine?`<button class="b" data-wx="${esc(x.id)}">取り消す</button>`:`<button class="b go" data-wd="${esc(x.id)}">行くよ</button>`}</div>`).join('')+`<button class="b" data-open="wish" data-key="wb" id="wishb">${BELL}<span>今ほしいものを${B}伝える</span></button>`)}
+async function wishGo(t){t=t.trim().slice(0,40);if(!t){$('wt').focus();return}const id=uid();$('dinf').close();
+ logs.set(id,{name:t,base:'ほしい',amt:0,at:Date.now(),who:MEP});sig='';ver++;busy++;stat();draw();toast('伝えています');
+ try{const r=await post('wish',[id,t,ME,0,MEP]);toast(r.ok?`伝えました`:r.to?`アプリには出ました。${B}通知は届きませんでした`:`アプリには出ました。${B}${nmOf(other(MEP))}のスマホの${B}お知らせは、まだ${B}オンになっていません`)}
+ catch(e){logs.delete(id);toast(bwhy(e)==='old'?`GASのコードが${B}前の版です。${B}貼り替えてください`:`伝えられませんでした。${B}急ぐときは、${B}電話してください`)}
+ finally{ver++;busy--;stat();draw()}}
+async function wishDone(id){const x=logs.get(id);if(!x)return;logs.set(id,{...x,amt:1});sig='';ver++;busy++;stat();draw();
+ try{const r=await post('wish',[id,'',ME,1]);toast(r.ok?`「いま行くね」と${B}伝えました`:'返事をつけました')}catch{logs.set(id,x);toast(`返事を送れませんでした。${B}もう一度押してください`)}finally{ver++;busy--;stat();draw()}}
+
+const swi=(k,t,s,on)=>`<button class="sw" role="switch" aria-checked="${on}" data-bs="${k}" data-f="bs${k}"><span>${t}<small>${s}</small></span><i></i></button>`;
+const MT=[['朝','08:00'],['昼','12:30'],['夜','19:00']];
+Object.assign(INFOT,{who:'名前と、'+B+'使う人',bell:'スマホの'+B+'お知らせ',wish:'今ほしいもの'});
+Object.assign(WPG,{
+ who:()=>({t:INFOT.who,h:`<p>このスマホを使うのは、${B}どちらですか。</p><div class="who" style="margin-top:12px">${['a','b'].map(w=>`<button class="b" data-me="${w}" data-f="me${w}" aria-pressed="${PW===w}">${pm(w)}<b>${esc(nmOf(w))}</b></button>`).join('')}</div><h3>名前</h3><div class="nms"><label class="fl">1人目<input id="nm0" maxlength="8" autocomplete="off" value="${esc(NM[0])}"></label><label class="fl">2人目<input id="nm1" maxlength="8" autocomplete="off" value="${esc(NM[1])}"></label></div><ul class="pt" style="margin-top:18px">${[`体調、避けるもの、${B}水分や体温や薬の記録は、${B}1人ずつ分かれます`,`棚と買い足しは、${B}2人で同じものを${B}使います。${B}1人だけのものは、${B}食べものを押して${B}「だれの」で${B}決めます`,`前からの記録は、${B}${esc(NM[1])}の分に${B}入っています`].map(t=>`<li><span>${t}</span></li>`).join('')}</ul>`,bar:'<button class="b go big" data-whos="1">これで決める</button>'}),
+ wish:()=>({t:INFOT.wish,h:`<p>押すと、${B}すぐに${esc(nmOf(other(MEP)))}へ${B}伝わります。</p><div class="pre wp" style="margin-top:14px">${WL.map(([t,i,c])=>`<button type="button" data-wg="${t}">${pic(i,c)}<span>${{'水かお茶がほしい':`水か${B}お茶`,'温かい飲みものがほしい':`温かい${B}飲みもの`,'冷たいものがほしい':`冷たい${B}もの`,'ゼリーがほしい':'ゼリー','おかゆがほしい':'おかゆ','冷却シートがほしい':`冷却${B}シート`,'薬を持ってきてほしい':'薬','寒いので毛布がほしい':`寒い、${B}毛布`,'そばに来てほしい':`そばに${B}来て`}[t]}</span></button>`).join('')}</div><label class="fl">ほかのこと<input id="wt" maxlength="40" enterkeyhint="send" placeholder="例 窓を開けてほしい"></label><p class="alert" style="margin:16px 0 0">${I.al}<span>気づくのが${B}遅れることがあります。${B}息が苦しいなど、${B}急ぐときは、${B}電話か119へ。</span></p>`,bar:'<button class="b go big" data-wsend="1">書いたことを伝える</button>'}),
+ bell:()=>{const er=BER?`<p class="alert" role="alert">${I.al}<span>${BNG[BER]}</span></p>`:'';let h,bar='';
+  if(IOS&&!APP)h=`<p>iPhoneでは、${B}ホーム画面の${B}土鍋のアイコンから${B}開いたときだけ、${B}お知らせを${B}受け取れます。</p>${steps([`Safariの共有ボタンから、${B}「ホーム画面に追加」を${B}押します`,`土鍋のアイコンから${B}開きます`,`「記録」の中の${B}「スマホのお知らせ」を${B}押します`])}`;
+  else if(!PUSH)h=IOS?`<p>このアイコンでは、${B}まだお知らせを${B}受け取れません。${B}アイコンを一度消して、${B}入れ直してください。</p>${steps([`下のボタンで、${B}リンクをコピーします`,`ホーム画面で、${B}土鍋のアイコンを${B}長押しして消します`,`Safariにリンクを貼って${B}開き、共有ボタンから${B}「ホーム画面に追加」を${B}押します`])}`:`<p>このブラウザでは、${B}お知らせを${B}受け取れません。</p>`,bar=IOS?'<button class="b go big" data-bcopy="1">リンクをコピー</button>':'';
+  else if(DEN())h=`<p>この端末では、${B}通知が止められています。</p>${steps(IOS?[`iPhoneの「設定」を${B}開きます`,`「通知」の中の${B}「かぜの日の棚」を${B}押します`,`「通知を許可」を${B}オンにします`]:[`端末の設定で、${B}このアプリの通知を${B}許可します`])}<p>直したら、${B}アプリを開き直してください。</p>`;
+  else if(!BOK())h=`${er}<p>アプリを閉じていても、${B}スマホに通知が届きます。</p><ul class="pt" style="margin-top:14px">${[`相手の「今ほしいもの」`,`水分をとる時間`,`体温、薬の時間`,`期限が今日までの食べもの`].map(t=>`<li><span>${t}</span></li>`).join('')}</ul><p class="hint c">どれを受け取るかは、${B}スマホごとに選べます。${B}通知の文字は、${B}ロック画面にも出ます。</p>`,bar=`<button class="b go big" data-bon="1"${BBY?' disabled':''}>${BBY?'準備しています':'この端末で受け取る'}</button>`;
+  else h=`${er}${!ill('a')&&!ill('b')&&(BP.water||BP.temp)?`<p class="alert">${I.al}<span>2人とも体調が${B}選ばれていないので、${B}水分と体温は${B}鳴りません。${B}「提案」の画面で${B}選んでください。</span></p>`:''}
+<div class="felt sws">${swi('wish','相手の「今ほしいもの」','いつでも届きます',BP.wish)}${swi('temp','体温をはかる時間',`朝8時と、${B}夜7時`,BP.temp)}${swi('exp','期限が今日までのもの','朝9時',BP.exp)}</div>
+<h3>水分と体温は、だれの分</h3><div class="seg" role="group" aria-label="だれの分を鳴らすか">${seg({'':'2人分',a:esc(nmOf('a')),b:esc(nmOf('b'))},BP.f||'','bf')}</div><p class="hint c">体調を選んでいる人の${B}分だけが鳴ります。</p>
+<h3>水分をとる時間</h3><div class="seg" role="group" aria-label="水分のお知らせ">${seg({0:'なし',60:'1時間',120:'2時間',180:'3時間'},String(BP.water),'bw')}</div><p class="hint c">最後に飲んだ記録から${B}数えます。${B}飲んだら、${B}記録してください。</p>
+<h3>薬の時間</h3><div class="seg" role="group" aria-label="だれの薬か" style="margin-bottom:10px">${seg({a:esc(nmOf('a')),b:esc(nmOf('b'))},BP.mw||MEP,'bm')}</div><div class="mts">${MT.map(([n,d],i)=>`<label><span>${n}</span><input type="time" id="mt${i}" data-mt="${i}" value="${BP.med[i]||''}" aria-label="${n}の薬の時刻"></label>`).join('')}</div><p class="hint c">空のままなら鳴りません。${B}時刻は、薬の説明書か、${B}薬剤師の案内に${B}合わせてください。</p>
+<ul class="pt" style="margin-top:18px">${[`10分ごとに確かめるので、${B}少し遅れて届きます`,`夜10時から朝8時は、${B}薬と「今ほしいもの」${B}だけが鳴ります`,`ほしいものは、${B}相手のスマホに${B}届きます`].map(t=>`<li><span>${t}</span></li>`).join('')}</ul><button class="t" data-boff="1" style="padding-inline:0;margin-top:10px">この端末のお知らせを止める</button>`,bar='<button class="b go big" data-btest="1">試しに鳴らす</button>';
+  return {t:INFOT.bell,h,bar}}});
+const bellTap=d=>{if(d.wg)wishGo(d.wg);else if(d.wsend)wishGo($('wt').value);else if(d.wd)wishDone(d.wd);else if(d.wx){putLog(d.wx,null);draw();toast('取り消しました')}
+ else if(d.bon)bellOn();else if(d.btest)bellTest();else if(d.boff)bellOff();else if(d.bcopy)copy(here()+'#s='+LINK);else if(d.bs)bset({[d.bs]:!BP[d.bs]});else if(d.bw)bset({water:+d.bw});else if('bf' in d)bset({f:d.bf});else if(d.bm)bset({mw:d.bm});else if(d.pw)swWho(d.pw);else if(d.me){PW=d.me;const v=[$('nm0').value,$('nm1').value];rInfo();$('nm0').value=v[0];$('nm1').value=v[1]}else if(d.whos)whoSave();else return false;return true};
+$('dinf').addEventListener('change',e=>{const i=e.target.dataset?.mt;if(i===undefined)return;const med=[0,1,2].map(k=>$('mt'+k).value||'');bset({med})});
+
 // ---- 品物のくわしい画面
 const get=()=>!cur?null:cur[0]==='@'?{...base0,...fromAny(cur.slice(1)),qty:0,id:cur,vi:1}:items.has(cur)?{...items.get(cur),id:cur}:null;
 function rItem(){
@@ -829,6 +926,7 @@ function rItem(){
  $('keep').hidden=vi||out;
  if(!$('rest').contains(document.activeElement)||document.activeElement.tagName!=='INPUT'){const m=mode(x);put$('mode',seg({n:'数で',l:'だいたいで'},m,'md'));
   put$('rest',m==='l'?`<div class="seg" style="margin-top:9px">${seg(LV,out?'':lvl(x),'lv')}</div><button type="button" class="t" data-z="1" style="margin-top:8px">使い切った</button>`:`<div class="stp wide"><button type="button" class="b" data-q="-1" data-f="q-" aria-label="1つ減らす">${I.mi}</button><input id="qn" inputmode="decimal" aria-label="残りの数" value="${r2(+x.qty)}"><button type="button" class="b" data-q="1" data-f="q+" aria-label="1つ増やす">${I.pl}</button><span>${bulk(d.u)||d.u==='皿分'?'':esc(d.u)}</span></div><button type="button" class="t" data-z="1" style="margin-top:8px">使い切った</button>`)}
+ if(WEB){const w=$('dit').querySelector('.ew');w.hidden=vi||out;w.innerHTML=pm(WHO)+esc(nmOf(WHO))+'の記録に入ります';$('byw').hidden=vi;put$('byw',vi?'':`<h4>だれの</h4><div class="seg" role="group" aria-label="だれのものか">${seg({'':'2人の',a:pm('a')+esc(nmOf('a')),b:pm('b')+esc(nmOf('b'))},x.by||'','ob')}</div>`+(x.by?`<p class="hint c">${esc(nmOf(x.by==='a'?'b':'a'))}の提案には出ません。</p>`:''))}
  const e=$('eat');e.disabled=!!(yk&&!vi&&!out);e.textContent=vi?'買い足しに入れる':out?'買った。棚に入れる':yk?'今日の1本は、飲みました':(V.t?{h:'温かめで、',w:'ぬるめで、',n:'常温で、',c:V.ice?'氷'+IC[V.ice]+'で、':'冷たくして、'}[V.t]:'')+(d.med?'1本':fmt(V.amt,d.u))+(dr?'飲んだ':'食べた')}
 const eds=()=>{const c=(o,at,on)=>Object.entries(o).map(([k,v])=>`<button type="button" class="b" data-${at}="${k}" data-f="${at}${k}" aria-pressed="${on(k)}">${v}</button>`).join('');put$('egen',c(GE,'eg',k=>ED.genre===k));put$('eplace',c(PL,'ep',k=>ED.place===k));put$('etag',c(SYM,'et',k=>ED.tags.includes(k)))};
 function openItem(id,more){cur=id;const x=get();if(!x){cur=null;return}V=startV(x);ED={place:PL[x.place]?x.place:'room',tags:[...tg(x)],genre:ge(x)};
@@ -852,11 +950,11 @@ let TV=36.8,FD='',CKN=new Set();
 const srcL=k=>`<p class="srcs">根拠　${k.split(' ').map(q=>`<a href="${SRC[q][1]}" target="_blank" rel="noopener">${SRC[q][0]}</a>`).join('、'+B)}</p>`;
 const pageH=b=>b.map(([k,v],i)=>k==='h'?`<h3>${v}</h3>`:k==='p'?`<p>${v}</p>`:k==='l'?`<ul class="pt${b[i-1]?.[1]?.includes?.('119')?' urg':''}">${v.map(t=>`<li><span>${t}</span></li>`).join('')}</ul>`:k==='a'?`<div class="tel">${v.map(([t,u])=>`<a class="b go" href="${u}" target="_top">${t}</a>`).join('')}</div>`:srcL(v)).join('');
 const strip=s=>String(s).replaceAll(B,'');
-function bedText(){const S=stock().filter(x=>!old(x)&&!bad(x.name).length&&!info(x).med&&(!sym.length||lv(x)>0)),P=sym.length?plan():{},bd=S.filter(x=>info(x).bed&&cls(x.name)!=='os1').sort((a,b)=>unsure(a)-unsure(b)),dr=bd.filter(isDrink).slice(0,2),fo=bd.filter(x=>!isDrink(x)).slice(0,2),fr=S.filter(x=>x.place==='fridge'&&info(x).go&&!isDrink(x)&&/jelly|pudding|yog|chawan|ice/.test(cls(x.name))&&(!sym.length||lv(x)===2)).slice(0,3),j=L=>L.map(x=>x.name).join('と、'),ky=S.find(x=>cls(x.name)==='kayu');
+function bedText(){const S=stock().filter(x=>mineOk(x)&&!old(x)&&!bad(x.name).length&&!info(x).med&&(!sym.length||lv(x)>0)),P=sym.length?plan():{},bd=S.filter(x=>info(x).bed&&cls(x.name)!=='os1').sort((a,b)=>unsure(a)-unsure(b)),dr=bd.filter(isDrink).slice(0,2),fo=bd.filter(x=>!isDrink(x)).slice(0,2),fr=S.filter(x=>x.place==='fridge'&&info(x).go&&!isDrink(x)&&/jelly|pudding|yog|chawan|ice/.test(cls(x.name))&&(!sym.length||lv(x)===2)).slice(0,3),j=L=>L.map(x=>x.name).join('と、'),ky=S.find(x=>cls(x.name)==='kayu');
  return {bd:[...dr,...fo],t:[dr.length||fo.length?`枕もとに、${j([...dr,...fo])}を置いてあるよ。`:'',fr.length?`冷蔵庫に、${j(fr)}があるよ。食べられる分だけで大丈夫。`:'',ky?`${ky.name}は、深めの器に移してラップをして、600Wで2分。袋のまま温めないでね。`:'','水分がとれない、息が苦しい、ぐったりするときは、すぐ連絡してね。'].filter(Boolean).join('\n')}}
-function memoText(){const T=temps(96),t=today().sort((a,b)=>a.at-b.at),ml=t.filter(isWater).reduce((a,l)=>a+(+l.amt||0),0),fd=t.filter(l=>!isWater(l)&&!/^(体温|薬)$/.test(l.base)),dg=[...logs.values()].filter(l=>(l.base==='薬'||/ユンケル/.test(l.base))&&Date.now()-l.at<48*36e5).sort((a,b)=>a.at-b.at),A0=[...(av||[]).map(k=>AV[k]),...wordsOf()];
+function memoText(){const T=temps(96),t=today().sort((a,b)=>a.at-b.at),ml=t.filter(isWater).reduce((a,l)=>a+(+l.amt||0),0),fd=t.filter(l=>!isWater(l)&&!/^(体温|薬|ほしい)$/.test(l.base)),dg=mlog().filter(l=>(l.base==='薬'||/ユンケル/.test(l.base))&&Date.now()-l.at<48*36e5).sort((a,b)=>a.at-b.at),A0=[...(av||[]).map(k=>AV[k]),...wordsOf()];
  const sec=(t,L)=>`■ ${t}\n${L.length?L.join('\n'):'記録なし'}`;
- return [`体調のメモ　${md(Date.now())} ${hm(Date.now())}`,sec('いまの体調',[sym.length?sym.map(k=>strip(SYM[k])).join('、'):'（提案の画面で選ぶと入ります）']),sec('体温',T.map(l=>`${md(l.at)} ${hm(l.at)}　${(+l.amt).toFixed(1)}℃`)),sec('今日の水分',ml?[`${ml}ml（飲みものの合計）`]:[]),sec('今日食べたもの',fd.map(l=>`${hm(l.at)}　${l.name}`)),sec('飲んだ薬',dg.map(l=>`${md(l.at)} ${hm(l.at)}　${lname(l)}`)),sec('食べられないもの',[A0.length?A0.join('、'):av?'なし':'未登録'])].join('\n\n')}
+ return [`体調のメモ${WEB?'（'+nmOf(WHO)+'）':''}　${md(Date.now())} ${hm(Date.now())}`,sec('いまの体調',[sym.length?sym.map(k=>strip(SYM[k])).join('、'):'（提案の画面で選ぶと入ります）']),sec('体温',T.map(l=>`${md(l.at)} ${hm(l.at)}　${(+l.amt).toFixed(1)}℃`)),sec('今日の水分',ml?[`${ml}ml（飲みものの合計）`]:[]),sec('今日食べたもの',fd.map(l=>`${hm(l.at)}　${l.name}`)),sec('飲んだ薬',dg.map(l=>`${md(l.at)} ${hm(l.at)}　${lname(l)}`)),sec('食べられないもの',[A0.length?A0.join('、'):av?'なし':'未登録'])].join('\n\n')}
 function rInfo(){
  const k=INF;if(!k)return;let h='',bar='',t=INFOT[k]||'';
  if(DT.INFO[k]){t=DT.INFO[k][0];h=pageH(DT.INFO[k][2])}
@@ -866,7 +964,7 @@ function rInfo(){
  else if(k==='chk'){const U=stock().filter(unsure);h=`<p>${md(new Date(DT.PHOTO.replaceAll('-','/')))}の写真では、${B}分からなかったものです。${B}家にないものを押して、${B}外してください。</p><div class="pre ck2" style="margin-top:16px">${U.map(x=>{const on=!CKN.has(x.id);return `<button type="button" data-ckn="${esc(x.id)}" data-key="k${esc(x.id)}" aria-pressed="${on}">${art(x)}<span>${nb(x.name)}</span><em>${on?'ある':'ない'}</em></button>`}).join('')}</div>`;bar=`<button class="b go big" data-cks="1">${CKN.size?`${CKN.size}品を外して、決める`:'全部ある'}</button>`}
  else if(k==='upd'){h=`<p>Claudeから届いた文章を、${B}ここに貼ると、${B}まとめて更新できます。</p><h3>棚の中身</h3><p>頼み方をコピーして、${B}食品の写真といっしょに${B}Claudeに送ってください。</p><button class="b" data-cp="ask" style="margin-top:10px">頼み方をコピー</button><h3>食べものの提案</h3><p>Claudeに「定期更新して」と${B}頼んでください。</p><label class="fl" style="margin-top:24px">届いた文章<textarea id="updt" rows="6" placeholder="棚｜りんご｜5｜2027-01-05｜冷蔵庫｜メモ"></textarea></label>${mine.length?`<p class="hint c">いままでに入れた案　${mine.length}品</p>`:''}`;bar='<button class="b go big" id="updb" data-upd="1">更新する</button>'}
  else if(k==='tmp'){t='体温を記録する';h=`<div class="dial"><button class="b" data-tv="-0.1" aria-label="0.1度下げる">${I.mi}</button><label><span class="vh">体温</span><input id="tv" inputmode="decimal" value="${TV.toFixed(1)}">℃</label><button class="b" data-tv="0.1" aria-label="0.1度上げる">${I.pl}</button></div>`;bar='<button class="b go big" data-tvs="1">記録する</button>'}
- else if(k==='med'){t='薬を記録する';const U=[...new Set([...logs.values()].filter(l=>l.base==='薬').sort((a,b)=>b.at-a.at).map(l=>l.name.replace(/^薬\s*/,'')).filter(Boolean))].slice(0,4),O=[...new Set([...U,'かぜ薬','解熱鎮痛薬','処方された薬'])].slice(0,6),z=lastOf(l=>l.base==='薬');h=`${z?`<p style="margin-bottom:12px">最後は ${wh(z.at)}（${ago(z.at)}）</p>`:''}<div class="chips">${O.map(n=>`<button class="b" data-dg="${esc(n)}" data-f="dg${esc(n)}" aria-pressed="${FD===n}">${nb(n)}</button>`).join('')}</div><label class="fl">薬の名前<input id="dgn" maxlength="40" placeholder="例 ロキソニン" value="${esc(FD)}"></label><p class="hint c" style="margin-top:14px">次に飲むまでの時間と量は、${B}薬の説明書か、${B}薬剤師の案内に${B}従ってください。</p>`;bar='<button class="b go big" data-dgs="1">記録する</button>'}
+ else if(k==='med'){t='薬を記録する';const U=[...new Set(mlog().filter(l=>l.base==='薬').sort((a,b)=>b.at-a.at).map(l=>l.name.replace(/^薬\s*/,'')).filter(Boolean))].slice(0,4),O=[...new Set([...U,'かぜ薬','解熱鎮痛薬','処方された薬'])].slice(0,6),z=lastOf(l=>l.base==='薬');h=`${z?`<p style="margin-bottom:12px">最後は ${wh(z.at)}（${ago(z.at)}）</p>`:''}<div class="chips">${O.map(n=>`<button class="b" data-dg="${esc(n)}" data-f="dg${esc(n)}" aria-pressed="${FD===n}">${nb(n)}</button>`).join('')}</div><label class="fl">薬の名前<input id="dgn" maxlength="40" placeholder="例 ロキソニン" value="${esc(FD)}"></label><p class="hint c" style="margin-top:14px">次に飲むまでの時間と量は、${B}薬の説明書か、${B}薬剤師の案内に${B}従ってください。</p>`;bar='<button class="b go big" data-dgs="1">記録する</button>'}
  else if(k==='memo'){t='病院で伝えるメモ';h=`<p style="margin-bottom:12px">記録したことを、${B}まとめました。${B}そのまま見せるか、${B}コピーして使えます。</p><p class="memo">${esc(memoText())}</p>`;bar='<button class="b go big" data-cp="memo">コピーする</button>'}
  else if(k==='bed'){t='枕もとに置くもの';const q=bedText();h=`<p>1人で待つときに、${B}起き上がらなくても${B}手が届くように。</p>${q.bd.length?`<div class="cs" style="justify-content:flex-start;margin:14px 0 2px">${q.bd.map(x=>`<button class="b" data-i="${esc(x.id)}" data-f="bd${esc(x.id)}">${art(x)}<span>${nb(x.name)}</span></button>`).join('')}</div>`:`<p class="hint">棚に、${B}常温で置ける飲みものや${B}ゼリー飲料が見つかりません。</p>`}<h3>いっしょに置くと安心</h3><ul class="pt">${[`コップかストロー、${B}ティッシュ`,`ゴミ袋、${B}吐き気があるときは${B}袋をかけた洗面器`,`体温計、${B}薬と説明書`,`スマホと充電器`,`羽織るもの`].map(s=>`<li><span>${s}</span></li>`).join('')}</ul><h3>置き手紙</h3><textarea id="note" rows="7" aria-label="置き手紙の文章">${esc(q.t)}</textarea><p class="hint c">書きかえてから${B}コピーできます。</p>`;bar='<button class="b go big" data-cp="note">置き手紙をコピー</button>'}
  $('ti').innerHTML=String(t).replaceAll(B,'<wbr>');if($('ibody')._k!==k){$('ibody')._k=k;$('ibody')._h=null;$('ibody').innerHTML=''}put$('ibody',h);put$('ibar',bar);$('ibar').hidden=!bar}
@@ -876,7 +974,7 @@ const askText=()=>['家の食品の写真を送ります。アプリ「かぜの
 const LVN={少なめ:'a',普通:'b',多め:'c'};
 const stockLine=l=>{const [,n,q='',e='',p='',m='']=l.split(/[|｜]/).map(s=>s.trim());if(!n||n==='名前')return null;const w=[...items].find(([,x])=>x.name===n.slice(0,40)),o=w?w[1]:{...base0,...fromAny(n.slice(0,40))},c=q.normalize('NFKC'),v=parseFloat(c),lv=LVN[c]||(bulk(info(o).u)&&v>0?v>1?'c':'b':''),t=e.normalize('NFKC').match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/),pl=Object.keys(PL).find(k=>PL[k]===p);
  return {...o,qty:lv?1:v>=0?Math.min(999,r2(v)):o.qty>0?o.qty:1,mode:lv?'l':v>=0?'n':o.mode,lvl:lv||o.lvl,exp:t?`${t[1]}-${p2(t[2])}-${p2(t[3])}`:'',place:pl||o.place,memo:m.slice(0,200)||(unsure(o)?'':o.memo),skip:false,need:1,id:w?w[0]:uid()}};
-function openInfo(k){if(k==='chk')CKN=new Set();if(k==='tmp'){const z=lastOf(l=>l.base==='体温');TV=z?+z.amt:36.8}if(k==='med')FD='';INF=k;$('ibody')._k='';$('toast').hidden=true;rInfo();$('dinf').showModal();$('dinf').scrollTop=0}
+function openInfo(k){if(WEB)k=askWho(k);if(k==='chk')CKN=new Set();if(k==='tmp'){const z=lastOf(l=>l.base==='体温');TV=z?+z.amt:36.8}if(k==='med')FD='';INF=k;$('ibody')._k='';$('toast').hidden=true;rInfo();$('dinf').showModal();$('dinf').scrollTop=0}
 
 // ---- 棚に入れる画面
 const CAND=[...DT.F.map(f=>f[0]),...Object.keys(MK).filter(n=>!D[n]&&!DT.F.some(f=>cls(f[0])===MK[n].cl&&/おかゆ|OS-1|ポカリ|豆腐|アイス|ウィダー|うどん$/.test(f[0])&&/白がゆ|経口|スポーツ|小さい豆腐|バニラ|ゼリー飲料|冷凍うどん/.test(n)))];
@@ -923,6 +1021,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  else if(d.tp){V.t=d.tp;if(d.tp!=='c')V.ice=0;rItem()}
  else if('ic' in d){V.ice=+d.ic;rItem()}
  else if(d.md){const x=items.get(cur);if(x&&mode(x)!==d.md){put(cur,{...x,mode:d.md,qty:d.md==='n'&&info(x).u==='粒'&&x.qty<=1&&x.qty>0?info(x).p[2]:x.qty,lvl:lvl(x)});draw()}}
+ else if('ob' in d){const x=items.get(cur);if(x&&(x.by||'')!==d.ob){put(cur,{...x,by:d.ob});draw()}}
  else if(d.lv){const x=items.get(cur);if(x){put(cur,{...x,mode:'l',lvl:d.lv,qty:x.qty>0?x.qty:1,skip:false});draw()}}
  else if(d.q){const x=items.get(cur);if(x){setq(x.qty+ +d.q);draw()}}
  else if(d.z){const x=items.get(cur),i=cur;if(x&&x.qty>0){$('dit').close();put(i,{...x,qty:0,skip:false,need:1});draw();toast(`${nb(x.name)}を${B}買い足しに${B}入れました`,()=>put(i,x))}}
@@ -945,7 +1044,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  else if(d.ep){ED.place=d.ep;eds()}
  else if(d.et){ED.tags=ED.tags.includes(d.et)?ED.tags.filter(k=>k!==d.et):[...ED.tags,d.et];eds()}
  else if(d.mk)addNamed();
- else if(WEB&&webTap(d));
+ else if(WEB&&(webTap(d)||bellTap(d)));
  else if(d.reset){MEM=first();logs=new Map();keep();sig='';ver++;load();toast(`最初の状態に${B}戻しました`)}
 });
 async function update(){const t=$('updt').value.trim();if(!t){$('updt').focus();return}$('updb').disabled=true;const Z=t.split('\n'),K=new Map(Z.filter(l=>/^\s*棚\s*[|｜]/.test(l)).map(stockLine).filter(Boolean).map(x=>[x.name,x])),I0=Z.filter(l=>!/^\s*棚\s*[|｜]/.test(l)).join('\n');try{if(K.size)await putMany([...K.values()]);const n=I0.trim()?await call('addIdeas',I0):0;if(n||K.size){$('dinf').close();sig='';ver++;await load();draw();toast([K.size&&`棚を${K.size}品`,n&&`提案を${n}品`].filter(Boolean).join('、'+B)+`${B}更新しました`)}else toast(`形が違うようです。${B}届いた文章を、${B}全部貼ってください`)}catch{toast(`更新できませんでした。${B}通信を確認してください`)}if($('updb'))$('updb').disabled=false}
@@ -971,17 +1070,18 @@ $('copy').onclick=()=>copy('買い足すもの\n'+buyL().map(x=>'・'+x.name+((x
 
 // ---- 読み込みと、最初の冷蔵庫
 let merged=false;
-const use=d=>{items=new Map(d.items.map(({id,...x})=>[id,x]));logs=new Map(d.log.map(({id,...x})=>[id,x]));sym=(d.sym||[]).filter(k=>SYM[k]);av=Array.isArray(d.av)?d.av.filter(k=>AV[k]):null;avt=String(d.avt||'');mine=Array.isArray(d.ideas)?d.ideas:[]};
+const useWho=o=>{if(WEB)document.documentElement.dataset.w=WHO;sym=(o?.sym||[]).filter(k=>SYM[k]);av=Array.isArray(o?.av)?o.av.filter(k=>AV[k]):null;avt=String(o?.avt||'')};
+const use=d=>{items=new Map(d.items.map(({id,...x})=>[id,x]));logs=new Map(d.log.map(({id,...x})=>[id,x]));if(WEB&&d.who){PP=d.who;NM=d.names}useWho(WEB&&d.who?PP[WHO]:d);mine=Array.isArray(d.ideas)?d.ideas:[]};
 async function load(){if(busy||WEB&&!LINK)return;const v=ver;
  try{const t=await call('loadAll');if(busy||v!==ver)return;if(!ready||stale)warn('');ready=true;fail=false;if(stale){stale=false;stat()}if(WEB)copyT(t);if(t===sig)return;sig=t;const d=JSON.parse(t);
   if(d.latest)DT.PHOTO=d.latest;if(d.home)DT.HOME=d.home;
   if((d.photo||'')<DT.PHOTO&&!merged){merged=true;try{await call('saveItems',JSON.stringify(mergeHome(d.items)),DT.PHOTO);sig='';return load()}catch{}}
-  use(d);draw()}
+  use(d);if(WEB)firstWho();draw()}
  catch(e){if(stale){if($('warn').hidden)warn('通信できないので、前回の棚を出しています')}else if(!ready){fail=true;draw();warn('棚を読み込めませんでした。通信を確認して、開き直してください。');if(WEB)$('warn').insertAdjacentHTML('beforeend','<br><button class="t" data-relink="1">つなぎ先を確かめる</button>')}}}
 const T0=Date.now();let gone=false;
 document.documentElement.classList.add('shut');
 const hello=()=>{const c=document.documentElement.classList;if(c.contains('hello')||c.contains('seen'))return;c.add('hello','seen');setTimeout(()=>c.remove('hello'),1300)};
-function shutIntro(){if(!$('in'))return;hello();$('in').remove();document.documentElement.classList.remove('shut');if(WEB&&ready&&need())setTimeout(()=>{if(!document.querySelector('dialog[open]'))openInfo('hs')},900)}
+function shutIntro(){if(!$('in'))return;hello();$('in').remove();document.documentElement.classList.remove('shut');if(WEB&&ready&&(need()||!MEP))setTimeout(()=>{if(!document.querySelector('dialog[open]'))openInfo(need()?'hs':'who')},900)}
 function openFridge(){if(gone)return;gone=true;setTimeout(()=>{if(!$('in'))return;
  const all=stock(),z=all.filter(x=>x.place==='freezer'),f=all.filter(x=>x.place==='fridge'),d=all.filter(x=>x.place==='drink');
  [z.slice(0,4),f.slice(0,4),f.slice(4,8),d.slice(0,4)].forEach((a,i)=>put$('g'+i,a.map(x=>art(x)).join('')));
@@ -991,11 +1091,12 @@ $('in').addEventListener('click',()=>{if(ready)shutIntro();else openFridge()});
 {const g=HERO,i=document.createElement('img');i.alt='';i.src='data:image/svg+xml,'+encodeURIComponent(g);$('pot').prepend(i)}
 if(!GAS){$('trial').hidden=false;$('trial').innerHTML=`お試し版です。${B}入れたものは、${B}この端末の中だけに${B}残ります。<br><button class="t" data-reset="1" style="padding-inline:0">最初の状態に戻す</button>`}
 // 前回の棚の控えがあれば、先に出しておいて、裏で新しくする
-if(WEB&&LINK){const t=copied();if(t)try{use(JSON.parse(t));sig=t;ready=stale=true;stat()}catch{}}
+if(WEB&&LINK){const t=copied();if(t)try{use(JSON.parse(t));firstWho();sig=t;ready=stale=true;stat()}catch{}}
 tabs();draw();
 if(WEB&&!LINK)ask();else{const p=load();if(ready)openFridge();else p.finally(openFridge)}
 setInterval(()=>{if(!document.hidden){load();if(ready&&dkey!==new Date().toDateString())draw()}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+if(WEB)bcheck();
 
 }
 </script></body></html>

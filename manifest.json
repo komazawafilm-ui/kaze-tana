@@ -1,0 +1,9 @@
+{
+  "name": "かぜの日の棚",
+  "short_name": "かぜの日の棚",
+  "lang": "ja",
+  "display": "standalone",
+  "background_color": "#fdeadd",
+  "theme_color": "#fdeadd",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
